@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Funky Chibi Scrapbook Reel — Final Verified Design Tokens
+   Source: Projects/2026-12-30_Mini-Me-Reel (This-is-Happy_Mini-Me-Reel_FINAL.mp4)
+   Master Canvas: 1080 × 1920 @ 30 fps
+   ========================================================================== */
+
+:root {
+  /* Safe Zones / Headroom */
+  --headroom-top: 235px;
+  --safe-side: 42px;
+  --safe-bottom: 215px;
+  --cta-bottom: 370px;
+
+  /* Wallpapers */
+  --paper: #FBF3DC;
+  --paper-line: #E6DAC0;
+  --paper-dim: #EBE1C9;
+  --sage-burst: #DDE8C2;
+  --wild-brown: #33201A;
+  --nolan-top: #3D2B22;
+  --nolan-mid: #221814;
+  --nolan-bot: #140D0B;
+
+  /* Inks & Candy-Retro Accents */
+  --ink: #2D1418;
+  --ink-soft: #63443C;
+  --pink: #FF6FA5;
+  --pink-soft: #FFA4C6;
+  --butter: #FFE14D;
+  --mint: #72E09D;
+  --tangerine: #FF7A2F;
+  --cobalt: #2E6BFF;
+  --red: #E53E3E;
+  --ig-dark: #14171A;
+  --cream: #FFFDF7;
+}
+
+/* ── Wallpapers (Zero heavy blur/radial overlays) ── */
+.bg-notebook {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 58px,
+    var(--paper-line) 58px,
+    var(--paper-line) 60px
+  );
+}
+.bg-dim {
+  background-color: var(--paper-dim);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 58px,
+    rgba(45, 20, 24, 0.08) 58px,
+    rgba(45, 20, 24, 0.08) 60px
+  );
+}
+.bg-wild { background-color: var(--wild-brown); }
+.bg-nolan {
+  background: linear-gradient(180deg, var(--nolan-top) 0%, var(--nolan-mid) 55%, var(--nolan-bot) 100%);
+}
+.bg-sunburst {
+  background-color: var(--paper);
+  background-image: repeating-conic-gradient(
+    from 0deg at 50% 62%,
+    var(--sage-burst) 0deg 12deg,
+    var(--paper) 12deg 24deg
+  );
+}
+
+/* ── Enlarged Funky Typography ── */
+.headline-zone {
+  position: absolute;
+  top: var(--headroom-top);
+  left: var(--safe-side);
+  right: var(--safe-side);
+  text-align: center;
+  z-index: 30;
+}
+.setup-funky {
+  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.setup-funky--light {
+  color: #FFF6E0;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.48);
+}
+.hand-note {
+  font-family: "Caveat", "Fraunces", cursive;
+  font-weight: 700;
+  font-size: 70px;
+  line-height: 1.02;
+  color: var(--tangerine);
+}
+.funky-punch {
+  display: inline-block;
+  font-family: "Shrikhand", "Fraunces", serif;
+  font-size: 136px;
+  line-height: 1.02;
+  color: var(--pink);
+  -webkit-text-stroke: 16px #FFFFFF;
+  paint-order: stroke fill;
+  filter: drop-shadow(9px 9px 0 var(--ink));
+  padding: 4px 18px;
+}
+.funky-punch--md { font-size: 108px; -webkit-text-stroke: 14px #FFFFFF; }
+.funky-punch--sm { font-size: 88px; -webkit-text-stroke: 12px #FFFFFF; }
+.funky-punch--butter { color: var(--butter); -webkit-text-stroke: 16px var(--ink); }
+.funky-punch--mint { color: var(--mint); -webkit-text-stroke: 16px var(--ink); }
+.funky-punch--tangerine { color: var(--tangerine); -webkit-text-stroke: 16px #FFFFFF; }
+
+/* ── Comic Cards, Phones & Pills ── */
+.tape-box {
+  display: inline-block;
+  padding: 8px 38px 12px 38px;
+  background: var(--butter);
+  border: 8px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.tape-box--mint { background: var(--mint); }
+.tape-box--pink { background: var(--pink-soft); }
+.tape-box--white { background: #FFFFFF; }
+
+.proof-card {
+  background: #FFFFFF;
+  border: 8px solid #FFFFFF;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 0 0 5px var(--ink), 10px 12px 0 var(--ink);
+}
+.phone-frame {
+  background: var(--ig-dark);
+  border: 12px solid #FFFFFF;
+  border-radius: 48px;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px var(--ink), 14px 16px 0 var(--ink);
+}
+.sticker-pill {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 6px solid var(--ink);
+  border-radius: 999px;
+  padding: 16px 34px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 38px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 40px;
+  border-radius: 999px;
+  border: 8px solid var(--ink);
+  font-family: "Shrikhand", "Fraunces", serif;
+  font-size: 66px;
+  color: var(--ink);
+  box-shadow: 0 12px 0 var(--ink), 0 0 0 10px #FFFFFF;
+}
+.cta-btn--pink { background: var(--pink); color: #FFFFFF; }
+.cta-btn--mint { background: var(--mint); color: var(--ink); }
+.chibi-shadow {
+  border-radius: 50%;
+  background: rgba(45, 20, 24, 0.16);
+}
